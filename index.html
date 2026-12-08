@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Meridian Earth — Interactive 3D Planetary Exploration</title>
+    <meta
+      name="description"
+      content="Explore 3D Earth with real satellite imagery, terrain elevation, live weather, earthquake feeds, global search, and geospatial measurement tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meridian Earth" />
+    <meta property="og:title" content="Meridian Earth — Interactive 3D Planetary Exploration" />
+    <meta
+      property="og:description"
+      content="Explore 3D Earth with real satellite imagery, terrain elevation, live weather, earthquake feeds, global search, and geospatial measurement tools."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meridian Earth — Interactive 3D Planetary Exploration" />
+    <meta
+      name="twitter:description"
+      content="Explore 3D Earth with real satellite imagery, terrain elevation, live weather, earthquake feeds, global search, and geospatial measurement tools."
+    />
+    <meta name="theme-color" content="#07090E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Meridian Earth",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Interactive 3D planetary exploration platform combining CesiumJS globe visualization, real satellite imagery, terrain elevation, weather intelligence, and geospatial measurement.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#07090E] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;color:#e2e8f0;background:#0b0e17;border:1px solid #1e293b;border-radius:12px;">
+        <h1>Meridian Earth — Interactive 3D Planetary Exploration</h1>
+        <p>Meridian Earth requires JavaScript to render the interactive 3D CesiumJS globe, satellite imagery layers, live weather telemetry, and geospatial tools.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

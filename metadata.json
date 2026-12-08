@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Earth",
+  "description": "Interactive 3D planetary exploration platform with real satellite imagery, 3D terrain, environmental intelligence, global discovery, and geospatial measurement.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

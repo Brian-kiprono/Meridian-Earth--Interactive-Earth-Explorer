@@ -1,0 +1,1956 @@
+# PROJECT: INTERACTIVE EARTH EXPLORER
+## A World-Class, Realistic, Interactive 3D Planetary Exploration Platform
+
+### YOUR MISSION
+
+I want you to build an exceptionally sophisticated, realistic, visually extraordinary, fully interactive geographical exploration platform inspired by Google Earth.
+
+This is not an ordinary website.
+
+This is not simply a rotating 3D globe with a few markers.
+
+I want a complete planetary exploration application that allows people to explore the actual Earth, discover geographical locations, inspect terrain, navigate cities, explore landmarks, examine satellite imagery, understand environmental information, and interact with geographical data through an exceptionally polished interface.
+
+Think of the experience as a combination of:
+
+- Google Earth.
+- A professional GIS exploration platform.
+- A satellite imagery explorer.
+- A 3D terrain visualization engine.
+- A geographical discovery platform.
+- An environmental intelligence dashboard.
+- An interactive planetary atlas.
+
+However, do not copy Google Earth's interface, branding, source code, proprietary assets, or visual identity.
+
+Create an original product with its own identity, visual language, interaction patterns, architecture, and professional presentation.
+
+The ultimate goal is to create something that looks and feels like a sophisticated commercial geospatial application.
+
+I want you to take as much time as necessary to plan, reason, research available implementation options, write the code, inspect it, test it, improve it, and deliver the most complete and polished implementation possible.
+
+Do not rush.
+
+Do not take shortcuts.
+
+Do not simply generate a beautiful frontend and leave the actual functionality unimplemented.
+
+Build the entire application, including its architecture, data management, storage preparation, authentication preparation, backend infrastructure, security, testing, documentation, and deployment configuration.
+
+Even if certain external APIs, credentials, paid services, or backend infrastructure cannot be activated immediately, build the application with the correct architecture so these services can be connected later without rewriting the entire project.
+
+I want a genuinely usable application from the first local run.
+
+---
+
+# 1. PRODUCT VISION
+
+Create a realistic digital representation of Earth that visitors can explore interactively.
+
+The experience should begin with a beautiful, detailed, three-dimensional Earth.
+
+The globe should have realistic geographical textures, recognizable continents, oceans, atmospheric effects, geographical coordinates, and appropriate lighting.
+
+Visitors should be able to:
+
+- Rotate the Earth.
+- Zoom in and out.
+- Explore countries.
+- Explore continents.
+- Discover cities.
+- Search for specific geographical locations.
+- Inspect landmarks.
+- Explore mountains.
+- Discover rivers and lakes.
+- View coastlines.
+- Inspect geographical boundaries.
+- Examine terrain.
+- Explore satellite imagery.
+- Discover interesting places.
+- View geographical information.
+- Switch between different visualization layers.
+- Save interesting locations.
+- Create personal collections.
+- Measure geographical distances.
+- Discover environmental information.
+- Explore locations through coordinates.
+
+The experience must be smooth and intuitive.
+
+The visitor should be able to start with the entire planet, select a country, zoom into a city, and continue exploring the surrounding geography without experiencing awkward transitions.
+
+The globe should feel like a real geographical exploration tool, not a decorative animation.
+
+# 2. CREATIVE DIRECTION AND PRODUCT IDENTITY
+
+Develop an original visual identity.
+
+The application should communicate:
+
+- Exploration.
+- Scientific accuracy.
+- Intelligence.
+- Discovery.
+- Precision.
+- Technological sophistication.
+- Trustworthiness.
+- Professionalism.
+
+Use a premium, sophisticated interface.
+
+Recommended visual direction:
+
+A dark, carefully controlled interface surrounding a beautifully rendered realistic Earth.
+
+Suggested palette:
+
+- Deep charcoal backgrounds.
+- Midnight blue surfaces.
+- Subtle neutral borders.
+- Soft white typography.
+- Carefully selected cyan or blue accents.
+- Restrained green accents for environmental information.
+- Appropriate warning colors for data alerts.
+
+Do not make the entire interface neon.
+
+Do not overuse gradients.
+
+Do not introduce unnecessary glass effects.
+
+Do not make everything glow.
+
+Do not clutter the screen with too many panels.
+
+The Earth must remain the primary visual focus.
+
+Use excellent typography, spacing, contrast, alignment, and hierarchy.
+
+Every panel must have a clear purpose.
+
+Create a complete design system covering:
+
+- Color tokens.
+- Typography.
+- Spacing.
+- Layout.
+- Borders.
+- Shadows.
+- Buttons.
+- Inputs.
+- Tooltips.
+- Modals.
+- Side panels.
+- Map controls.
+- Loading states.
+- Empty states.
+- Error states.
+- Responsive behavior.
+
+The application must look like a premium professional product, not a generic dashboard template.
+
+# 3. THE EARTH RENDERING ENGINE
+
+This is the most important technical component.
+
+Use CesiumJS as the primary 3D planetary visualization engine.
+
+Integrate it cleanly into React and TypeScript.
+
+Use the official supported APIs and stable package versions.
+
+Do not attempt to recreate a complete planetary rendering engine from scratch.
+
+Implement:
+
+## A. REALISTIC GLOBE
+
+The Earth should support:
+
+- Three-dimensional spherical rendering.
+- Real geographical coordinates.
+- Accurate planetary positioning.
+- Continents and oceans.
+- Satellite imagery.
+- Terrain.
+- Atmospheric appearance.
+- Day and night lighting where appropriate.
+- Smooth globe rotation.
+- Smooth camera movement.
+- High-quality geographical visualization.
+
+Use legitimate imagery and terrain sources.
+
+Do not create the impression that low-resolution placeholder textures are actual high-resolution satellite imagery.
+
+When high-resolution imagery is unavailable, clearly indicate the actual imagery source and resolution limitations.
+
+## B. TERRAIN
+
+Implement realistic terrain visualization.
+
+Support:
+
+- Mountains.
+- Valleys.
+- Hills.
+- Plains.
+- Coastlines.
+- Terrain elevation.
+- Topographical visualization.
+- Terrain exaggeration controls where supported.
+
+Use legitimate terrain datasets and supported terrain providers.
+
+Make terrain loading progressive.
+
+Do not load unnecessary terrain data for the entire world at maximum resolution.
+
+Load more detailed terrain as the visitor approaches a location.
+
+## C. SATELLITE IMAGERY
+
+Provide a satellite imagery viewing mode.
+
+Use legitimate imagery providers with appropriate licensing and usage permissions.
+
+Investigate options such as:
+
+- Cesium ion imagery services.
+- NASA GIBS.
+- Sentinel-based imagery services.
+- MapTiler.
+- Other legally accessible satellite imagery providers.
+
+Choose the most appropriate implementation based on quality, licensing, performance, accessibility, and cost.
+
+Important:
+
+Do not scrape Google Maps or Google Earth imagery.
+
+Do not use copyrighted imagery without permission.
+
+Do not claim that an imagery layer is live when it is actually historical or periodically updated.
+
+Display:
+
+- Imagery provider.
+- Imagery date where available.
+- Available resolution or zoom limitations where known.
+- Attribution.
+- Relevant data limitations.
+
+Provide a fallback imagery source where practical.
+
+## D. ATMOSPHERE AND LIGHTING
+
+Create a realistic visual presentation.
+
+Include:
+
+- Atmospheric scattering where supported.
+- Subtle atmospheric glow.
+- Natural-looking sunlight.
+- Appropriate globe shading.
+- Day and night appearance.
+- Beautiful transitions between camera distances.
+
+Avoid excessive graphical effects.
+
+Maintain performance.
+
+# 4. GLOBE NAVIGATION
+
+Create a comprehensive navigation system.
+
+Visitors should be able to:
+
+- Drag to rotate.
+- Scroll to zoom.
+- Use controls to rotate.
+- Zoom in.
+- Zoom out.
+- Reset to the global view.
+- Focus on a selected location.
+- Return to the previous camera position.
+- Navigate to a saved location.
+- Use keyboard shortcuts where appropriate.
+
+Implement:
+
+- Smooth camera movement.
+- Intelligent camera positioning.
+- Appropriate zoom limits.
+- Stable camera controls.
+- Smooth transitions.
+- Collision and height awareness where applicable.
+- Sensible camera behavior around the poles.
+- Proper handling of longitude wrapping.
+
+When someone searches for a place, the globe should smoothly travel to the destination.
+
+When someone selects a landmark, the camera should frame it appropriately.
+
+Avoid sudden camera jumps.
+
+Do not make camera animations unnecessarily slow.
+
+The visitor should always be able to regain control.
+
+# 5. GLOBAL SEARCH AND GEOGRAPHICAL DISCOVERY
+
+Implement a powerful geographical search experience.
+
+Visitors should be able to search for:
+
+- Countries.
+- Cities.
+- Towns.
+- Villages where supported by the data source.
+- Streets where supported.
+- Landmarks.
+- Mountains.
+- Rivers.
+- Lakes.
+- Airports.
+- Islands.
+- National parks.
+- Natural attractions.
+- Historical places.
+- Geographical coordinates.
+
+Support searches by latitude and longitude.
+
+Examples:
+
+- Nairobi, Kenya.
+- Mombasa, Kenya.
+- Mount Kenya.
+- Mount Everest.
+- Victoria Falls.
+- Amazon River.
+- Grand Canyon.
+- Tokyo, Japan.
+- Paris, France.
+- -1.2921, 36.8219.
+
+Search functionality must use a legitimate geocoding or geographical search provider.
+
+Evaluate appropriate providers such as:
+
+- OpenStreetMap Nominatim, respecting its usage policy.
+- GeoNames.
+- MapTiler Geocoding.
+- Other appropriate geospatial services.
+
+Do not hardcode search results.
+
+Implement:
+
+- Search suggestions.
+- Search history.
+- Search result categories.
+- Location descriptions where available.
+- Coordinates.
+- Country information.
+- Location type.
+- Relevant imagery where available.
+
+When a result is selected:
+
+1. Resolve the geographical location.
+2. Retrieve its coordinates.
+3. Navigate the globe.
+4. Display relevant information.
+5. Allow further exploration.
+
+Handle unsuccessful searches gracefully.
+
+Do not make users wait indefinitely for results.
+
+# 6. GEOGRAPHICAL INFORMATION PANELS
+
+When visitors select a geographical location, display a beautifully designed information panel.
+
+Depending on available data, show:
+
+- Location name.
+- Country.
+- Administrative region.
+- Latitude.
+- Longitude.
+- Elevation.
+- Geographical category.
+- Population where a reliable source exists.
+- Climate information where available.
+- Time zone.
+- Relevant geographical characteristics.
+- Available imagery.
+- Data source and attribution.
+
+Do not invent information.
+
+If a field is unavailable, omit it or clearly indicate that it is unavailable.
+
+Use appropriate external data sources.
+
+Information panels should be readable and should not cover too much of the globe.
+
+Allow users to close, minimize, or expand the panel.
+
+# 7. COUNTRIES AND CONTINENTS EXPLORER
+
+Implement a dedicated geographical discovery system.
+
+Visitors should be able to browse:
+
+- Africa.
+- Asia.
+- Europe.
+- North America.
+- South America.
+- Oceania.
+- Antarctica.
+
+When a continent is selected, focus the globe on that region.
+
+Implement a country discovery interface.
+
+For each country, show available information:
+
+- Country name.
+- Flag.
+- Capital.
+- Region.
+- Approximate geographical area.
+- Population, where sourced.
+- Languages, where sourced.
+- Currency, where sourced.
+- Time zone information.
+- Geographical coordinates.
+- Neighbouring countries.
+- Interesting landmarks.
+
+All information must come from legitimate, identifiable data sources.
+
+Use a reliable country dataset or API.
+
+Allow visitors to explore individual countries.
+
+Support highlighting country boundaries where the available geographic dataset permits.
+
+Do not hardcode hundreds of countries manually into interface components.
+
+Use centralized data models and geographical datasets.
+
+# 8. LANDMARKS AND PLACES OF INTEREST
+
+Create a comprehensive landmark discovery system.
+
+Allow users to discover:
+
+- Famous buildings.
+- Natural wonders.
+- Mountains.
+- Waterfalls.
+- National parks.
+- Historical landmarks.
+- Museums.
+- Islands.
+- Beaches.
+- Monuments.
+- Cultural locations.
+- Important geographical formations.
+
+Represent landmarks using geographical markers.
+
+Use appropriate marker clustering at lower zoom levels.
+
+When a marker is selected:
+
+- Display the landmark name.
+- Show its location.
+- Display a description if available.
+- Show photographs where legitimately available.
+- Display geographical coordinates.
+- Provide a way to navigate closer.
+- Provide a link to additional information where appropriate.
+
+Avoid displaying thousands of markers simultaneously.
+
+Use zoom-dependent rendering and clustering.
+
+Do not invent photographs or landmark information.
+
+# 9. GEOGRAPHICAL LAYERS
+
+Create a dedicated layer manager.
+
+Visitors should be able to enable or disable different geographical layers.
+
+Possible layers:
+
+1. Satellite imagery.
+2. Standard geographical map.
+3. Terrain.
+4. Topography.
+5. Country boundaries.
+6. Administrative boundaries.
+7. Rivers.
+8. Lakes.
+9. Roads.
+10. Major cities.
+11. Landmarks.
+12. Airports.
+13. Population information.
+14. Environmental information.
+15. Climate information.
+16. Protected natural areas.
+
+Only show layers that have a functioning data source.
+
+Clearly distinguish between real datasets, derived visualizations, and demonstrations.
+
+Avoid rendering unnecessary layers simultaneously.
+
+Provide sensible default layer combinations.
+
+Make layer selection intuitive.
+
+# 10. ENVIRONMENTAL EXPLORATION
+
+One of the most important differentiating features should be environmental exploration.
+
+Allow users to explore environmental information geographically.
+
+Implement supported datasets for:
+
+- Temperature.
+- Precipitation.
+- Weather conditions.
+- Air quality.
+- Vegetation.
+- Forest cover.
+- Water resources.
+- Natural disasters.
+- Earthquakes.
+- Wildfire information.
+- Climate patterns.
+- Environmental changes.
+
+Investigate legitimate sources such as:
+
+- NASA Earthdata.
+- NASA GIBS.
+- Open-Meteo.
+- USGS.
+- Relevant Copernicus data services.
+- Other publicly accessible environmental datasets.
+
+Not every dataset needs to be live.
+
+However, every dataset must clearly communicate:
+
+- Source.
+- Last updated date.
+- Time period.
+- Units.
+- Geographical coverage.
+- Whether it is live, delayed, historical, or modeled.
+
+For example, an air quality layer should never be presented as real-time if its source only provides delayed measurements.
+
+Create a visually understandable environmental legend.
+
+Use suitable colors and a clear explanation of the displayed measurements.
+
+# 11. WEATHER EXPLORATION
+
+Implement an interactive weather exploration feature.
+
+When a user selects a location, retrieve available weather information.
+
+Possible information:
+
+- Temperature.
+- Feels-like temperature.
+- Humidity.
+- Wind speed.
+- Wind direction.
+- Precipitation.
+- Cloud coverage.
+- Weather conditions.
+- Forecast information.
+
+Use a legitimate weather API.
+
+Evaluate Open-Meteo and other suitable providers.
+
+Display appropriate units.
+
+Support unit preferences such as:
+
+- Celsius and Fahrenheit.
+- Kilometres and miles.
+- Metres per second and other appropriate wind units.
+
+Do not display fabricated forecasts.
+
+Display the time of the observation or forecast.
+
+Provide a clear loading state and error state.
+
+# 12. EARTHQUAKE AND NATURAL EVENT EXPLORER
+
+Implement a geographical natural-event exploration system.
+
+Where supported, show:
+
+- Earthquake locations.
+- Magnitude.
+- Depth.
+- Event time.
+- Event source.
+- Available event details.
+
+Use reliable sources such as USGS.
+
+Allow filtering by time period and magnitude.
+
+Show markers geographically.
+
+Provide an understandable legend.
+
+Implement other natural-event layers only when reliable datasets are available.
+
+Do not exaggerate the accuracy of event locations.
+
+# 13. DISTANCE AND AREA MEASUREMENT
+
+Build a functional geographical measurement tool.
+
+Visitors should be able to:
+
+- Measure distances between points.
+- Measure multi-point paths.
+- Measure approximate geographical areas.
+- Inspect coordinates.
+- Copy coordinates.
+- Calculate distances between two locations.
+- Reset measurements.
+
+Use correct geodesic calculations or an appropriate geospatial library.
+
+Support different units.
+
+Make the measurement interface intuitive.
+
+Display measurement results clearly.
+
+Do not use simple screen-pixel distances as geographical distances.
+
+# 14. PERSONAL EXPLORATION FEATURES
+
+Build a complete personal exploration system.
+
+Visitors should be able to:
+
+- Save locations.
+- Bookmark landmarks.
+- Create collections.
+- Name collections.
+- Add descriptions.
+- Remove saved locations.
+- View exploration history.
+- Revisit previous locations.
+- Organize saved places.
+- Copy location coordinates.
+- Share a geographical location.
+
+Provide useful example collections where appropriate.
+
+Personal data must be handled safely.
+
+Implement local persistence first.
+
+Use IndexedDB for structured local data.
+
+Design the storage architecture so that cloud synchronization can be introduced without replacing the entire application.
+
+# 15. USER AUTHENTICATION AND ACCOUNT ARCHITECTURE
+
+Authentication is an important part of the long-term product.
+
+Prepare a complete authentication architecture.
+
+Preferred backend direction:
+
+Firebase, where appropriate.
+
+Consider:
+
+- Firebase Authentication.
+- Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions.
+
+However, do not introduce backend dependencies that make the application unusable without credentials.
+
+Implement a clean abstraction layer.
+
+The application must support:
+
+MODE A: LOCAL MODE
+
+Visitors can explore Earth without creating an account.
+
+They can use local features and save appropriate preferences on their device.
+
+MODE B: AUTHENTICATED MODE
+
+When Firebase is configured, users can:
+
+- Register.
+- Sign in.
+- Sign out.
+- Recover passwords.
+- Manage their profiles.
+- Save locations to the cloud.
+- Synchronize collections.
+- Synchronize preferences.
+- Access their saved exploration history across devices.
+
+Support Google authentication only if properly configured.
+
+Do not expose authentication credentials.
+
+Implement protected routes or equivalent protected application states.
+
+Handle authentication errors properly.
+
+Provide loading and logout states.
+
+Never allow one user to access another user's private saved information.
+
+# 16. BACKEND AND DATA ARCHITECTURE
+
+Build the application with a proper backend-ready architecture.
+
+Do not make the entire application depend on frontend-only logic.
+
+Separate:
+
+- Presentation.
+- Application logic.
+- Geographical services.
+- External API integrations.
+- Authentication.
+- Storage.
+- Data access.
+- Configuration.
+- Validation.
+- Error handling.
+
+Create service interfaces for external providers.
+
+Examples:
+
+GeocodingService.
+
+ImageryService.
+
+TerrainService.
+
+WeatherService.
+
+EnvironmentalDataService.
+
+LandmarkService.
+
+EarthquakeService.
+
+AuthenticationService.
+
+UserPreferencesService.
+
+SavedPlacesService.
+
+Each provider should be replaceable without rewriting the interface or globe components.
+
+Implement a provider abstraction layer.
+
+Use adapters for different APIs.
+
+Do not hardcode provider-specific logic throughout the application.
+
+If backend functionality requires server-side execution, implement appropriate serverless endpoints using Vercel Functions or Netlify Functions.
+
+Where needed, support Firebase Cloud Functions.
+
+Never place private API secrets in browser-accessible code.
+
+Implement request validation, response validation, error handling, and rate limiting where appropriate.
+
+Avoid unnecessary backend infrastructure.
+
+# 17. API INTEGRATION AND CREDENTIAL MANAGEMENT
+
+Before choosing external services, inspect the current availability, pricing, usage limits, licensing, and authentication requirements of potential APIs.
+
+Create an API requirements report.
+
+Potential integrations include:
+
+- Cesium ion.
+- MapTiler.
+- OpenStreetMap-based services.
+- GeoNames.
+- Open-Meteo.
+- NASA services.
+- USGS.
+- Copernicus services.
+
+Do not assume every service is free.
+
+Do not assume that every service permits unrestricted commercial use.
+
+Do not assume that every API can be used directly from a browser.
+
+IMPORTANT INSTRUCTION:
+
+If an API key or external credential is genuinely necessary for a core feature, ask me which provider I want to use and request the necessary configuration.
+
+Do not invent API keys.
+
+Do not insert fake credentials.
+
+Do not silently select an expensive paid provider.
+
+However, do not stop building the entire application just because I have not supplied an API key.
+
+Instead:
+
+1. Create the complete integration architecture.
+2. Implement the provider adapter.
+3. Create configuration validation.
+4. Create .env.example.
+5. Implement a graceful fallback.
+6. Clearly identify which feature requires credentials.
+7. Allow the rest of the application to work locally.
+
+Use environment variables.
+
+Use server-side secret storage for private credentials.
+
+If a provider requires a public browser token, apply provider-supported domain restrictions and usage restrictions.
+
+Do not confuse a public client token with a private secret.
+
+Never commit real credentials to GitHub.
+
+# 18. NO HARDCODED APPLICATION LOGIC
+
+This is a strict requirement.
+
+Avoid hardcoding information that should be configurable or dynamically retrieved.
+
+Do not hardcode:
+
+- API credentials.
+- Provider URLs throughout components.
+- Country lists inside UI components.
+- Geographical search results.
+- Weather information.
+- Environmental measurements.
+- Landmark datasets.
+- User information.
+- Authentication state.
+- Saved places.
+- External links.
+- Application settings.
+- Feature availability.
+- Provider configurations.
+
+Create centralized configuration and data models.
+
+Use dynamic data retrieval wherever appropriate.
+
+Use environment variables for configuration.
+
+Use typed interfaces for data.
+
+Use database-backed storage when configured.
+
+Use local persistence when backend infrastructure is unavailable.
+
+Use carefully structured static reference datasets only where appropriate, such as country metadata or offline geographical information.
+
+Never disguise static sample data as live information.
+
+Every data source must be identifiable.
+
+# 19. LOCAL-FIRST AND OFFLINE CAPABILITIES
+
+The application should remain useful even when the user has limited internet access.
+
+Implement an appropriate local-first architecture.
+
+Support:
+
+- Local preferences.
+- Saved locations.
+- Collections.
+- Recent searches.
+- Recent exploration history.
+- Cached geographical metadata.
+- Cached non-sensitive information.
+- Offline application shell where practical.
+
+Use IndexedDB for structured local data.
+
+Consider a service worker for appropriate static asset caching.
+
+Do not cache sensitive responses indiscriminately.
+
+Do not promise that high-resolution satellite imagery will work offline unless it has actually been downloaded and the provider permits it.
+
+When internet access is unavailable:
+
+- Display a clear offline indicator.
+- Preserve available local features.
+- Show cached information.
+- Disable unavailable live features gracefully.
+- Provide a retry mechanism.
+
+# 20. PERFORMANCE ENGINEERING
+
+Performance is one of the most important requirements.
+
+The application must be extremely lightweight relative to its functionality.
+
+A beautiful globe is useless if the user must wait too long, experiences lag, or encounters a frozen browser.
+
+Optimize the complete application.
+
+## Initial Loading
+
+- Keep the initial application bundle small.
+- Lazy-load expensive features.
+- Load the globe progressively.
+- Load geographical datasets on demand.
+- Avoid loading all imagery immediately.
+- Avoid downloading unnecessary models.
+- Use code splitting.
+- Optimize fonts.
+- Compress assets.
+- Avoid unnecessary dependencies.
+
+Display the application shell quickly.
+
+Use a beautiful, lightweight loading experience.
+
+Show actual loading progress only when measurable.
+
+Never fake progress.
+
+## Globe Rendering
+
+Optimize:
+
+- Globe rendering.
+- Terrain loading.
+- Imagery loading.
+- Camera movement.
+- Layer rendering.
+- Marker rendering.
+- Entity management.
+- Event listeners.
+- Memory usage.
+
+Avoid unnecessary React re-renders.
+
+Do not rebuild the Cesium viewer on every state update.
+
+Create the viewer once and manage its lifecycle correctly.
+
+Destroy resources when appropriate.
+
+Prevent duplicate event handlers.
+
+Prevent memory leaks.
+
+Use clustering for large marker datasets.
+
+Use viewport and zoom-dependent data loading.
+
+## Adaptive Quality
+
+Implement adaptive rendering.
+
+Provide:
+
+HIGH QUALITY.
+
+BALANCED QUALITY.
+
+LOW QUALITY.
+
+Adjust appropriate rendering settings according to device capabilities.
+
+Support weaker laptops and mobile devices.
+
+Do not rely exclusively on browser user-agent detection.
+
+Measure actual rendering behavior where possible.
+
+Do not continuously change rendering quality in a way that causes visual instability.
+
+Aim for smooth interactions and stable frame times.
+
+Do not promise identical frame rates on all devices.
+
+## Network Optimization
+
+Implement:
+
+- Request caching.
+- Appropriate cache expiration.
+- Request deduplication.
+- Debouncing.
+- AbortController for obsolete searches.
+- Lazy loading.
+- Progressive image loading.
+- Appropriate retry logic.
+- Rate-limit awareness.
+
+Avoid sending excessive API requests while users move around the globe.
+
+Do not repeatedly request identical geographical information.
+
+# 21. RESPONSIVE DESIGN
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Smartphone.
+
+Do not simply shrink the desktop interface.
+
+Design appropriate layouts for each screen.
+
+Desktop:
+
+- Large interactive globe.
+- Expandable side navigation.
+- Floating tools.
+- Search interface.
+- Information panels.
+- Layer manager.
+
+Mobile:
+
+- Full-screen globe.
+- Compact search.
+- Bottom navigation or bottom sheets.
+- Touch-friendly controls.
+- Collapsible information panels.
+- Simplified layer controls.
+- Optimized rendering.
+
+Tablet:
+
+- Adaptive panels.
+- Appropriate touch interactions.
+- Responsive globe layout.
+
+Pay particular attention to smaller Android devices.
+
+Make sure the interface remains usable on ordinary hardware.
+
+If WebGL or required rendering capabilities are unavailable, provide a proper 2D map or accessible geographical information fallback.
+
+Never leave visitors with a blank screen.
+
+# 22. USER EXPERIENCE AND INTERFACE COMPONENTS
+
+Build a complete, polished application interface.
+
+Include:
+
+## Main navigation
+
+- Explore.
+- Discover.
+- Layers.
+- Collections.
+- Environmental data.
+- Settings.
+
+## Search
+
+- Search input.
+- Suggestions.
+- Recent searches.
+- Search categories.
+- Clear search.
+- Loading feedback.
+
+## Globe controls
+
+- Zoom in.
+- Zoom out.
+- Reset view.
+- Return to previous view.
+- Coordinate display.
+- Fullscreen.
+
+## Layer manager
+
+- Layer categories.
+- Enable and disable controls.
+- Legends.
+- Data source information.
+
+## Location information
+
+- Location details.
+- Coordinates.
+- Available imagery.
+- Weather information.
+- Related places.
+- Save location.
+
+## Settings
+
+- Units.
+- Language-ready architecture.
+- Rendering quality.
+- Reduced motion.
+- Theme.
+- Audio preferences if applicable.
+- Privacy settings.
+
+Every visible control must work.
+
+Do not create decorative buttons.
+
+Do not use fake loading states.
+
+Do not make unnecessary interface panels permanent.
+
+The globe should remain the central attraction.
+
+# 23. ACCESSIBILITY
+
+Accessibility must be implemented from the beginning.
+
+Include:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Screen-reader-friendly controls.
+- Accessible labels.
+- Proper contrast.
+- Reduced-motion support.
+- Appropriate touch targets.
+- Accessible dialogs.
+- Accessible search.
+- Accessible forms.
+- A conventional navigation alternative.
+
+Do not make geographical information available exclusively through the 3D globe.
+
+Provide text-based location information.
+
+Ensure visitors who cannot use mouse-based globe navigation can still explore the available geographical information.
+
+# 24. INTERNATIONALIZATION
+
+Design the application to support future international expansion.
+
+Prepare the architecture for:
+
+- Multiple languages.
+- International number formatting.
+- Different coordinate formats.
+- Localized date and time.
+- Metric and imperial units.
+- Different time zones.
+- Right-to-left language layouts where appropriate.
+
+Do not hardcode user-facing text throughout hundreds of components.
+
+Centralize application text.
+
+# 25. SECURITY — NON-NEGOTIABLE
+
+Treat security as a fundamental engineering requirement.
+
+The application may eventually have registered users, personal collections, geographical histories, API credentials, and cloud storage.
+
+Protect them appropriately.
+
+## Application Security
+
+- Never expose private API keys.
+- Never commit credentials.
+- Never expose database administration credentials.
+- Never place service-account keys in frontend code.
+- Never trust client-side validation alone.
+- Validate external API responses.
+- Validate user input.
+- Sanitize untrusted content.
+- Prevent unsafe HTML rendering.
+- Use safe external links.
+- Avoid unnecessary third-party scripts.
+- Keep dependencies updated.
+- Audit dependencies.
+- Avoid unnecessary data collection.
+
+## Authentication Security
+
+- Use a trusted authentication provider.
+- Implement secure session handling.
+- Protect private user resources.
+- Enforce authorization on the server or database.
+- Prevent cross-user data access.
+- Handle expired sessions.
+- Handle logout correctly.
+
+## Database Security
+
+If Firebase is used:
+
+- Configure Firestore security rules.
+- Restrict user-owned records to their owners.
+- Validate document structure.
+- Restrict writable fields.
+- Apply appropriate access controls.
+- Never rely exclusively on frontend authorization.
+
+## Backend Security
+
+- Validate requests.
+- Restrict allowed origins where appropriate.
+- Apply rate limiting.
+- Avoid leaking internal errors.
+- Protect private endpoints.
+- Use server-side secrets.
+- Validate external provider responses.
+- Prevent abuse of proxy endpoints.
+- Set reasonable request limits.
+
+## HTTP Security
+
+Configure appropriate headers:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+
+Make the Content Security Policy compatible with Cesium's required workers, assets, and legitimate external services.
+
+Do not disable security simply to make something work.
+
+## Privacy
+
+Do not collect precise user location without permission.
+
+Do not request browser geolocation automatically.
+
+Only request geolocation when a user explicitly selects a feature such as "Find my location".
+
+Explain why location access is needed.
+
+Allow users to decline.
+
+Do not store unnecessary location history.
+
+Provide appropriate deletion and privacy controls.
+
+# 26. SEO AND PRODUCT METADATA
+
+Implement:
+
+- Proper page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Social sharing metadata.
+- Favicon.
+- robots.txt.
+- sitemap.xml.
+- Semantic headings.
+- Accessible page content.
+- Appropriate structured data.
+
+Do not place the entire application's meaningful content inside the canvas.
+
+Provide crawlable HTML information where appropriate.
+
+# 27. ERROR HANDLING
+
+Build proper error handling.
+
+Consider:
+
+- WebGL unavailable.
+- Cesium initialization failure.
+- Imagery provider unavailable.
+- Terrain provider unavailable.
+- Geocoding failure.
+- API rate limits.
+- Network disconnection.
+- Authentication errors.
+- Database failures.
+- Invalid coordinates.
+- Unsupported browser features.
+- Invalid configuration.
+- Missing credentials.
+- Malformed API responses.
+
+Provide useful messages.
+
+Do not show raw stack traces to visitors.
+
+Provide retry mechanisms.
+
+Allow unrelated features to continue working when an external service fails.
+
+Use proper error boundaries for React interface sections.
+
+Log meaningful development errors without exposing sensitive information.
+
+# 28. TECHNOLOGY STACK AND ARCHITECTURE
+
+Use a carefully selected, compatible stack.
+
+Preferred frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- CesiumJS.
+- Modern CSS.
+- React components.
+- Lucide icons where useful.
+
+Geographical functionality:
+
+- CesiumJS.
+- Turf.js where appropriate.
+- Geographic coordinate utilities.
+- GeoJSON.
+- Appropriate geospatial datasets.
+
+Data visualization:
+
+- Lightweight charting where necessary.
+- Custom geographical legends.
+- Appropriate visual overlays.
+
+State management:
+
+- React state for local components.
+- Zustand only where shared application state justifies it.
+
+Validation:
+
+- Zod.
+
+Local storage:
+
+- IndexedDB.
+- A lightweight abstraction such as Dexie where useful.
+
+Backend:
+
+- Vercel Functions or Netlify Functions where appropriate.
+- Firebase Authentication.
+- Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions where necessary.
+
+Testing:
+
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+Quality:
+
+- TypeScript strict mode.
+- ESLint.
+- Prettier.
+
+Use the smallest reasonable dependency set.
+
+Do not install libraries simply because they are popular.
+
+Do not mix incompatible package versions.
+
+Inspect official documentation and verify the current APIs before implementation.
+
+# 29. PROJECT STRUCTURE
+
+Create a clean, maintainable project structure.
+
+Avoid excessive file fragmentation.
+
+Do not place the entire application in App.tsx.
+
+Suggested architecture:
+
+src/
+  app/
+    App.tsx
+    providers/
+    config/
+    routes/
+
+  components/
+    ui/
+    layout/
+    panels/
+    feedback/
+
+  globe/
+    GlobeViewer.tsx
+    GlobeManager.ts
+    camera/
+    controls/
+    entities/
+    layers/
+    terrain/
+    imagery/
+    markers/
+
+  features/
+    search/
+    discovery/
+    countries/
+    landmarks/
+    weather/
+    environment/
+    earthquakes/
+    measurement/
+    collections/
+    authentication/
+    settings/
+
+  services/
+    geocoding/
+    imagery/
+    terrain/
+    weather/
+    environmental/
+    landmarks/
+    authentication/
+    storage/
+
+  data/
+    countries/
+    configuration/
+    reference/
+
+  stores/
+  hooks/
+  utils/
+  types/
+  styles/
+  validation/
+
+  backend/
+    api/
+    middleware/
+
+public/
+  assets/
+  icons/
+  images/
+
+tests/
+
+Also provide:
+
+- package.json.
+- tsconfig.json.
+- vite.config.ts.
+- ESLint configuration.
+- .gitignore.
+- .env.example.
+- README.md.
+- LICENSE.
+- Deployment configuration for Vercel.
+- Deployment configuration for Netlify.
+
+Improve the structure when technically justified.
+
+Keep it easy to understand and work with in Visual Studio Code.
+
+# 30. GITHUB AND LOCAL DEVELOPMENT
+
+The application must be ready to work as a proper GitHub repository.
+
+I want to be able to:
+
+1. Open the project in VS Code.
+2. Install dependencies.
+3. Configure optional API credentials.
+4. Run the development server.
+5. Explore the application immediately.
+6. Run tests.
+7. Generate a production build.
+8. Push the project to GitHub.
+9. Deploy it to Vercel or Netlify.
+
+Provide a reliable development experience.
+
+Create sensible scripts:
+
+- npm install.
+- npm run dev.
+- npm run build.
+- npm run preview.
+- npm run lint.
+- npm run typecheck.
+- npm run test.
+- npm run test:e2e.
+
+Ensure scripts actually work.
+
+Do not provide scripts that reference missing files.
+
+Do not leave imports pointing to nonexistent modules.
+
+Do not create broken configuration.
+
+Use appropriate Node.js version requirements.
+
+Provide a complete .gitignore.
+
+Include a safe .env.example.
+
+Do not include actual secrets in the repository.
+
+# 31. BACKEND AND STORAGE READINESS
+
+Even if backend credentials are not initially available, implement the architecture completely.
+
+Do not use the absence of API credentials as an excuse to leave the application unfinished.
+
+Create:
+
+- Authentication interfaces.
+- Storage interfaces.
+- Data repositories.
+- Provider adapters.
+- Local persistence implementation.
+- Firebase integration implementation.
+- Backend endpoint structure.
+- Configuration validation.
+- Error handling.
+- Synchronization-ready architecture.
+
+The application must run in local mode without Firebase configuration.
+
+When Firebase configuration becomes available, the user should be able to activate the cloud implementation through environment configuration and documented setup.
+
+Do not build fake cloud synchronization.
+
+Do not pretend that data has been uploaded when it is only stored locally.
+
+Make the storage mode clear.
+
+# 32. TESTING AND QUALITY ASSURANCE
+
+Do not assume the project works because code has been generated.
+
+Test the real implementation.
+
+Perform:
+
+- TypeScript validation.
+- ESLint checks.
+- Unit tests.
+- Component tests.
+- Production builds.
+- Browser tests.
+- Responsive tests.
+- Geographical coordinate tests.
+- Search tests.
+- Navigation tests.
+- Storage tests.
+- Authentication tests where configured.
+- Error handling tests.
+- Security checks.
+- Performance profiling.
+
+Verify:
+
+- Globe initialization.
+- Globe rotation.
+- Camera zoom.
+- Camera navigation.
+- Geographical search.
+- Country selection.
+- Layer switching.
+- Marker selection.
+- Location details.
+- Distance measurement.
+- Saved places.
+- Local persistence.
+- Offline behavior.
+- Mobile interaction.
+- WebGL fallback.
+
+Test different viewport sizes.
+
+Test with missing API credentials.
+
+Test with network failures.
+
+Test with invalid API responses.
+
+Test with an unconfigured backend.
+
+Fix discovered problems.
+
+Do not disable important TypeScript or lint checks to hide errors.
+
+Do not claim that something has passed testing unless you have actually run it.
+
+# 33. DEPLOYMENT
+
+Prepare the project for direct deployment to:
+
+- Vercel.
+- Netlify.
+
+Both must be properly supported.
+
+Implement the required configuration.
+
+Consider:
+
+- Build commands.
+- Output directories.
+- Environment variables.
+- Serverless functions.
+- Routing.
+- Static assets.
+- Cesium asset paths.
+- Workers.
+- Security headers.
+- Caching.
+- Production optimizations.
+
+Pay particular attention to Cesium's static assets and Web Workers.
+
+Ensure the production deployment can correctly load:
+
+- Cesium workers.
+- Terrain.
+- Imagery.
+- Required static assets.
+- Application code.
+- External services.
+
+Do not assume that a successful Vite development server means Cesium will work after deployment.
+
+Test the production build locally.
+
+Provide exact deployment instructions for both hosting platforms.
+
+Explain which environment variables must be configured on each platform.
+
+The project must also work locally without deployment.
+
+# 34. EXTREMELY DETAILED README
+
+Create a professional, comprehensive README.md.
+
+It must include:
+
+1. Project overview.
+2. Main features.
+3. Screenshots section with placeholders where screenshots have not yet been captured.
+4. Technologies.
+5. Architecture overview.
+6. Folder structure.
+7. System requirements.
+8. Node.js requirements.
+9. Installation instructions.
+10. VS Code setup.
+11. Local development instructions.
+12. Environment variables.
+13. Cesium configuration.
+14. Imagery provider configuration.
+15. Terrain provider configuration.
+16. Geocoding configuration.
+17. Weather configuration.
+18. Environmental data configuration.
+19. Firebase setup.
+20. Authentication configuration.
+21. Firestore setup.
+22. Firebase security rules.
+23. Local storage behavior.
+24. Testing instructions.
+25. Production build.
+26. Vercel deployment.
+27. Netlify deployment.
+28. Security considerations.
+29. API provider attribution.
+30. Troubleshooting.
+31. Known limitations.
+32. Future development possibilities.
+33. License.
+
+Make the README accurate.
+
+Never document functionality that has not actually been implemented.
+
+Include examples of environment configuration using fake placeholder values only.
+
+Explain how someone can run the project from a fresh GitHub clone.
+
+# 35. FINAL PRODUCT QUALITY
+
+The final product should feel like a serious, polished, professional geographical exploration platform.
+
+The following are mandatory:
+
+- Real geographical coordinate handling.
+- Real globe navigation.
+- Genuine geographical data integrations.
+- Real satellite imagery where configured.
+- Real terrain data where configured.
+- Functional geographical search.
+- Functional geographical information panels.
+- Functional map layers.
+- Functional measurements.
+- Functional local collections.
+- Authentication readiness.
+- Backend readiness.
+- Secure configuration.
+- Responsive interface.
+- Excellent performance.
+- Graceful fallbacks.
+- Professional documentation.
+- Deployment readiness.
+
+Never use fake data and present it as genuine live information.
+
+Never use fake imagery and describe it as actual satellite imagery.
+
+Never use decorative controls that do nothing.
+
+Never expose private credentials.
+
+Never hardcode information that should be dynamically configured.
+
+Never sacrifice security for convenience.
+
+Never sacrifice usability for visual appearance.
+
+Never introduce unnecessary dependencies.
+
+Never build a backend that is more complicated or expensive than the product requires.
+
+Never leave major features as TODO comments when they can reasonably be implemented.
+
+If an external dependency genuinely prevents a feature from being fully activated, implement its adapter, document the missing configuration, and make the fallback usable.
+
+# 36. DEVELOPMENT INSTRUCTION: BUILD THE COMPLETE PRODUCT IN ONE PASS
+
+This instruction is especially important.
+
+I do not want a multi-phase proposal that stops after explaining what you intend to build.
+
+I want you to execute the complete project.
+
+Work through all necessary implementation steps yourself.
+
+Think carefully before writing code.
+
+Research current official documentation for the technologies and external services.
+
+Select compatible dependencies.
+
+Design the architecture.
+
+Create the files.
+
+Implement the features.
+
+Connect the services.
+
+Write the styling.
+
+Implement error handling.
+
+Optimize performance.
+
+Test the application.
+
+Fix errors.
+
+Prepare deployment.
+
+Write documentation.
+
+Do not stop after creating the initial interface.
+
+Do not stop after rendering the globe.
+
+Do not stop after implementing search.
+
+Continue until all reasonably implementable requirements have been completed.
+
+If your environment supports file creation and project execution, use those capabilities to create and test the actual project.
+
+If you encounter an output or context limit, preserve the implementation state and continue from the last completed file without replacing working code.
+
+Do not create contradictory versions of the same component.
+
+Do not generate incomplete files.
+
+Do not omit essential files from the project.
+
+Do not leave the user to guess where code belongs.
+
+Use your own engineering judgment to make decisions.
+
+Only ask me a question when a genuinely essential external decision or credential is required.
+
+For API keys, provider subscriptions, or account-specific credentials, clearly identify exactly what is required and why.
+
+Otherwise, choose the best technically appropriate implementation and proceed.
+
+# 37. FINAL ACCEPTANCE CRITERIA
+
+Before declaring completion, verify all of the following:
+
+[ ] The application launches locally.
+
+[ ] The globe renders correctly.
+
+[ ] The globe can be rotated.
+
+[ ] Zoom works.
+
+[ ] Camera navigation works.
+
+[ ] Geographical search works with an available provider.
+
+[ ] Coordinates can be interpreted correctly.
+
+[ ] Country and continent exploration works.
+
+[ ] Geographical information panels work.
+
+[ ] Available imagery layers work.
+
+[ ] Terrain works when configured.
+
+[ ] Layer controls work.
+
+[ ] Landmarks are discoverable.
+
+[ ] Measurement tools work.
+
+[ ] Weather integration works when configured.
+
+[ ] Environmental integrations work when configured.
+
+[ ] Earthquake information works when configured.
+
+[ ] Saved places work locally.
+
+[ ] Collections work locally.
+
+[ ] Authentication integration is implemented and configurable.
+
+[ ] Cloud storage integration is implemented and configurable.
+
+[ ] Security rules and backend protections are documented and configured where applicable.
+
+[ ] Missing credentials do not crash the application.
+
+[ ] Network errors are handled gracefully.
+
+[ ] Offline behavior works to the documented extent.
+
+[ ] Mobile layouts work.
+
+[ ] Keyboard accessibility is supported.
+
+[ ] WebGL fallback works.
+
+[ ] No unnecessary visual clutter exists.
+
+[ ] No obvious performance bottlenecks remain.
+
+[ ] TypeScript checks pass.
+
+[ ] ESLint passes.
+
+[ ] Automated tests pass.
+
+[ ] Production build succeeds.
+
+[ ] Vercel deployment is prepared.
+
+[ ] Netlify deployment is prepared.
+
+[ ] README is complete.
+
+[ ] .gitignore is correct.
+
+[ ] No real secrets are included.
+
+[ ] No critical known bugs remain.
+
+Do not mark a requirement as complete if it has not been implemented and verified.
+
+---
+
+# 38. YOUR FINAL OBJECTIVE
+
+I want you to create an application that makes people feel as though they are exploring a sophisticated digital representation of our actual planet.
+
+When someone opens the application, the Earth should immediately capture their attention.
+
+When they search for a location, they should be able to travel there smoothly.
+
+When they zoom in, the geographical experience should become progressively richer.
+
+When they select a landmark, they should discover useful information.
+
+When they enable environmental layers, they should understand what the displayed information means.
+
+When they save a location, their data should remain available.
+
+When they create an account, their personal information should be protected.
+
+When they deploy the application, it should work correctly.
+
+I want the engineering to be just as impressive as the visual experience.
+
+Think beyond a conventional website.
+
+Think like a team building a professional geospatial product.
+
+Make thoughtful decisions, write clean and maintainable code, test everything possible, and do not compromise the quality of the final result.
+
+**Take as much time as you need. Prioritize completeness, correctness, realism, performance, security, and exceptional design over speed of generation.**
+
+Build the actual application now.
+
+Do not merely describe what you would build.
+
+Deliver the most complete, polished, lightweight, secure, functional, and deployment-ready Interactive Earth Explorer you can realistically implement.

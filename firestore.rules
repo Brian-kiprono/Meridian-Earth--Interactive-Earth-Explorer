@@ -1,0 +1,285 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core hardened helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]*$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidCoordinate(lat, lng) {
+      return lat is number && lat >= -90 && lat <= 90 && lng is number && lng >= -180 && lng <= 180;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'unitSystem',
+          'temperatureUnit',
+          'speedUnit',
+          'coordinateFormat',
+          'qualityPreset',
+          'reducedMotion',
+          'theme',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'unitSystem',
+          'temperatureUnit',
+          'speedUnit',
+          'coordinateFormat',
+          'qualityPreset',
+          'reducedMotion',
+          'theme',
+          'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.unitSystem in ['metric', 'imperial']
+        && data.temperatureUnit in ['celsius', 'fahrenheit']
+        && data.speedUnit in ['kmh', 'ms', 'mph']
+        && data.coordinateFormat in ['decimal', 'dms']
+        && data.qualityPreset in ['high', 'balanced', 'low']
+        && data.reducedMotion is bool
+        && data.theme in ['dark', 'light']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCollection(data, userId, collectionId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'description', 'accentColor', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'name', 'description', 'accentColor', 'createdAt', 'updatedAt'])
+        && data.id == collectionId
+        && data.ownerId == userId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 100
+        && data.description is string
+        && data.description.size() <= 500
+        && data.accentColor in ['cyan', 'emerald', 'amber', 'cobalt', 'slate']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedPlace(data, userId, placeId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'name',
+          'category',
+          'latitude',
+          'longitude',
+          'collectionId',
+          'notes',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'name',
+          'subtitle',
+          'category',
+          'latitude',
+          'longitude',
+          'elevationMeters',
+          'country',
+          'collectionId',
+          'notes',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id == placeId
+        && data.ownerId == userId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 160
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 240))
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 64
+        && isValidCoordinate(data.latitude, data.longitude)
+        && (!('elevationMeters' in data) || (data.elevationMeters is number && data.elevationMeters >= -12000 && data.elevationMeters <= 10000))
+        && (!('country' in data) || (data.country is string && data.country.size() <= 120))
+        && isValidOptionalId(data.collectionId)
+        && data.notes is string
+        && data.notes.size() <= 1000
+        && data.source is string
+        && data.source.size() >= 1
+        && data.source.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHistoryItem(data, userId, entryId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'category', 'latitude', 'longitude', 'visitedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'name', 'category', 'latitude', 'longitude', 'country', 'visitedAt'])
+        && data.id == entryId
+        && data.ownerId == userId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 160
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 64
+        && isValidCoordinate(data.latitude, data.longitude)
+        && (!('country' in data) || (data.country is string && data.country.size() <= 120))
+        && data.visitedAt is timestamp;
+    }
+
+    // Owner-isolated user profiles (no list on /users)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // User preferences (settings doc)
+      match /preferences/{prefId} {
+        allow get: if isValidId(userId) && prefId == 'settings' && isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && prefId == 'settings'
+          && isOwner(userId)
+          && isValidUserPreferences(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && prefId == 'settings'
+          && isOwner(userId)
+          && isValidUserPreferences(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'unitSystem',
+            'temperatureUnit',
+            'speedUnit',
+            'coordinateFormat',
+            'qualityPreset',
+            'reducedMotion',
+            'theme',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && prefId == 'settings' && isOwner(userId);
+      }
+
+      // User collections
+      match /collections/{collectionId} {
+        allow get: if isValidId(userId) && isValidId(collectionId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(collectionId)
+          && isOwner(userId)
+          && isValidCollection(incoming(), userId, collectionId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(collectionId)
+          && isOwner(userId)
+          && isValidCollection(incoming(), userId, collectionId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'accentColor', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(collectionId) && isOwner(userId);
+      }
+
+      // Saved places (verified against collection when collectionId is non-empty)
+      match /places/{placeId} {
+        allow get: if isValidId(userId) && isValidId(placeId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(placeId)
+          && isOwner(userId)
+          && isValidSavedPlace(incoming(), userId, placeId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (incoming().collectionId == '' || exists(/databases/$(database)/documents/users/$(userId)/collections/$(incoming().collectionId)));
+        allow update: if isValidId(userId)
+          && isValidId(placeId)
+          && isOwner(userId)
+          && isValidSavedPlace(incoming(), userId, placeId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (incoming().collectionId == '' || exists(/databases/$(database)/documents/users/$(userId)/collections/$(incoming().collectionId)))
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'subtitle', 'category', 'collectionId', 'notes', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(placeId) && isOwner(userId);
+      }
+
+      // Exploration history
+      match /history/{entryId} {
+        allow get: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(entryId)
+          && isOwner(userId)
+          && isValidHistoryItem(incoming(), userId, entryId)
+          && incoming().visitedAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+      }
+    }
+  }
+}
